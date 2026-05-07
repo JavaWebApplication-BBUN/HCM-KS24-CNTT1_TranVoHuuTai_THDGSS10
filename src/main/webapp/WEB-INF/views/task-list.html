@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Danh Sách Công Việc</title>
+</head>
+<body>
+
+<h1>Danh Sách Công Việc</h1>
+
+<a href="/tasks/new">+ Thêm công việc mới</a>
+
+<br/><br/>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Mã CV</th>
+            <th>Tên công việc</th>
+            <th>Hạn hoàn thành</th>
+            <th>Ưu tiên</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:if="${#lists.isEmpty(tasks)}">
+            <td colspan="4">Chưa có công việc nào.</td>
+        </tr>
+        <tr th:each="task : ${tasks}">
+            <td th:text="${task.id}"></td>
+            <td th:text="${task.title}"></td>
+            <td th:text="${#temporals.format(task.deadline, 'dd/MM/yyyy')}"></td>
+            <td th:text="${task.priority}"></td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
+
